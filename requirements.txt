@@ -1,0 +1,23 @@
+# ─── MaskVision AI - Face Mask Detection Requirements ──────────────────────────
+# Recommended Python version: 3.8 – 3.10
+# Installation command: pip install -r requirements.txt
+
+# ── Deep Learning Framework ───────────────────────────────────────────────────
+tensorflow>=2.10.0,<2.16.0        # Keras included; GPU support optional
+keras>=2.10.0                     # Fine-tuning MobileNetV2 architecture
+
+# ── Computer Vision ────────────────────────────────────────────────────────────
+opencv-python>=4.7.0              # Frame read/write, drawing, OpenCV DNN module
+opencv-contrib-python>=4.7.0      # Extra OpenCV utilities
+
+# ── Data Processing & Utilities ────────────────────────────────────────────────
+numpy>=1.23.0,<2.0.0              # Tensor arrays, blob extraction
+pandas>=1.5.0                     # Session detection log processing
+Pillow>=9.0.0                     # Image conversions
+
+# ── Machine Learning & Metrics ────────────────────────────────────────────────
+scikit-learn>=1.2.0               # Evaluation metrics, dataset splitting
+
+# ── Visualisation & Web Application ───────────────────────────────────────────
+matplotlib>=3.6.0                 # Training curves plotting
+streamlit>=1.20.0                 # MaskVision AI Web Application framework

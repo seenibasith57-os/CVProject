@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceMask AI - Real-Time Safety Monitoring System</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>FaceMask AI</h2>
+                    <span class="badge-tag">v2.0 Real-Time</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#home" class="nav-item active" data-tab="home">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#image" class="nav-item" data-tab="image">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Image Detection</span>
+                </a>
+                <a href="#video" class="nav-item" data-tab="video">
+                    <i class="fa-solid fa-video"></i>
+                    <span>Video Detection</span>
+                </a>
+                <a href="#camera" class="nav-item" data-tab="camera">
+                    <i class="fa-solid fa-webcam"></i>
+                    <span>Live Camera</span>
+                </a>
+                <a href="#history" class="nav-item" data-tab="history">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Detection History</span>
+                </a>
+                <a href="#about" class="nav-item" data-tab="about">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>About System</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-dot online"></span>
+                    <div class="status-info">
+                        <span class="status-title">AI Engine</span>
+                        <span class="status-sub">Active & Ready</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>😷 Face Mask Detection</h1>
+                    <p>AI-Powered Mask Detection & Safety Monitor</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="btn-quick-cam">
+                        <i class="fa-solid fa-play"></i> Start Live Cam
+                    </button>
+                    <button class="btn btn-primary" id="btn-quick-upload">
+                        <i class="fa-solid fa-upload"></i> Upload Media
+                    </button>
+                </div>
+            </header>
+
+            <!-- Global Metric Summary Bar -->
+            <div class="metrics-grid">
+                <div class="metric-card faces">
+                    <div class="metric-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="metric-body">
+                        <span class="metric-label">👤 Faces Detected</span>
+                        <h3 class="metric-value" id="stat-total-faces">0</h3>
+                    </div>
+                </div>
+
+                <div class="metric-card mask">
+                    <div class="metric-icon"><i class="fa-solid fa-head-side-mask"></i></div>
+                    <div class="metric-body">
+                        <span class="metric-label">😷 With Mask</span>
+                        <h3 class="metric-value text-success" id="stat-mask-count">0</h3>
+                    </div>
+                    <span class="metric-badge bg-success" id="stat-mask-percent">0%</span>
+                </div>
+
+                <div class="metric-card no-mask">
+                    <div class="metric-icon"><i class="fa-solid fa-face-frown-open"></i></div>
+                    <div class="metric-body">
+                        <span class="metric-label">❌ Without Mask</span>
+                        <h3 class="metric-value text-danger" id="stat-no-mask-count">0</h3>
+                    </div>
+                    <span class="metric-badge bg-danger" id="stat-no-mask-percent">0%</span>
+                </div>
+
+                <div class="metric-card confidence">
+                    <div class="metric-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="metric-body">
+                        <span class="metric-label">🎯 Confidence</span>
+                        <h3 class="metric-value text-cyan" id="stat-confidence">0%</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="content-container">
+
+                <!-- 1. HOME TAB -->
+                <section id="tab-home" class="tab-page active">
+                    <div class="hero-banner">
+                        <div class="hero-content">
+                            <h2>Automated Mask Compliance & Safety AI</h2>
+                            <p>Protect workplaces, public spaces, and health facilities with real-time deep learning computer vision face mask verification.</p>
+                            <div class="hero-buttons">
+                                <button class="btn btn-primary" onclick="switchTab('camera')">
+                                    <i class="fa-solid fa-camera"></i> Launch Live Camera
+                                </button>
+                                <button class="btn btn-glass" onclick="switchTab('image')">
+                                    <i class="fa-solid fa-file-image"></i> Analyze Image
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-illustration">
+                            <div class="scan-animation-box">
+                                <i class="fa-solid fa-user-shield hero-icon"></i>
+                                <div class="scan-line"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="f-icon"><i class="fa-solid fa-bolt"></i></div>
+                            <h3>Real-Time OpenCV DNN</h3>
+                            <p>High-precision Caffe SSD framework detects human faces in real-time under low light or partial occlusion.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="f-icon"><i class="fa-solid fa-brain"></i></div>
+                            <h3>MobileNetV2 Classifier</h3>
+                            <p>Deep neural network trained on thousands of mask and no-mask samples achieving >98% accuracy.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="f-icon"><i class="fa-solid fa-bell"></i></div>
+                            <h3>Instant Safety Alerts</h3>
+                            <p>Audio-visual hazard warnings whenever mask violations are detected in public zones.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. IMAGE DETECTION TAB -->
+                <section id="tab-image" class="tab-page">
+                    <div class="panel-grid">
+                        <!-- Upload & Controls -->
+                        <div class="card glass-card upload-panel">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-cloud-arrow-up"></i> Upload Image</h3>
+                                <p>Select or drop a photo to analyze mask compliance</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="drop-zone" id="image-drop-zone">
+                                    <input type="file" id="image-input" accept="image/*" class="file-input">
+                                    <div class="drop-zone-content">
+                                        <i class="fa-solid fa-images drop-icon"></i>
+                                        <p class="drop-text">Drag & drop your image here or <span>Browse</span></p>
+                                        <small class="drop-hint">Supports JPG, PNG, WEBP (Max 15MB)</small>
+                                    </div>
+                                </div>
+                                <div class="action-bar">
+                                    <button class="btn btn-primary btn-block" id="btn-process-image" disabled>
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Mask Status
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output Display -->
+                        <div class="card glass-card display-panel">
+                            <div class="card-header flex-between">
+                                <h3><i class="fa-solid fa-square-poll-vertical"></i> Detection Output</h3>
+                                <div class="header-tags" id="image-status-tag">
+                                    <span class="status-tag idle">Awaiting Input</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="image-preview-wrapper" id="image-preview-container">
+                                    <div class="placeholder-box">
+                                        <i class="fa-solid fa-image placeholder-icon"></i>
+                                        <p>Processed image result with bounding boxes will appear here</p>
+                                    </div>
+                                    <img id="image-result-display" class="result-img hidden" alt="Detection Output">
+                                </div>
+
+                                <!-- Individual Face Details Breakdown -->
+                                <div class="face-details-section hidden" id="face-cards-section">
+                                    <h4>Detected Face Breakdown</h4>
+                                    <div class="face-cards-grid" id="face-cards-container">
+                                        <!-- Dynamic Cards injected here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. VIDEO DETECTION TAB -->
+                <section id="tab-video" class="tab-page">
+                    <div class="panel-grid">
+                        <div class="card glass-card upload-panel">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-file-video"></i> Video File Detection</h3>
+                                <p>Upload an MP4 or AVI clip for frame-by-frame mask audit</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="drop-zone" id="video-drop-zone">
+                                    <input type="file" id="video-input" accept="video/*" class="file-input">
+                                    <div class="drop-zone-content">
+                                        <i class="fa-solid fa-film drop-icon"></i>
+                                        <p class="drop-text">Drag & drop your video here or <span>Browse</span></p>
+                                        <small class="drop-hint">Supports MP4, AVI, MOV (Max 50MB)</small>
+                                    </div>
+                                </div>
+                                <div class="action-bar">
+                                    <button class="btn btn-primary btn-block" id="btn-process-video" disabled>
+                                        <i class="fa-solid fa-play"></i> Process Video Frames
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card display-panel">
+                            <div class="card-header flex-between">
+                                <h3><i class="fa-solid fa-film"></i> Processed Output Video</h3>
+                                <span class="status-tag idle" id="video-status-tag">No Video Loaded</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="video-preview-wrapper" id="video-preview-container">
+                                    <div class="placeholder-box" id="video-placeholder">
+                                        <i class="fa-solid fa-video placeholder-icon"></i>
+                                        <p>Annotated video result will play here after processing</p>
+                                    </div>
+                                    <video id="video-result-player" controls class="result-video hidden"></video>
+                                </div>
+
+                                <div class="progress-bar-box hidden" id="video-progress-box">
+                                    <div class="progress-info">
+                                        <span>Processing AI Frame Predictions...</span>
+                                        <span id="video-progress-percent">0%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" id="video-progress-fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. LIVE CAMERA TAB -->
+                <section id="tab-camera" class="tab-page">
+                    <div class="camera-wrapper">
+                        <div class="card glass-card camera-card">
+                            <div class="card-header flex-between">
+                                <div class="cam-title">
+                                    <h3><i class="fa-solid fa-webcam"></i> Real-Time Live Camera Feed</h3>
+                                    <p>Live AI mask inference with sub-second latency</p>
+                                </div>
+                                <div class="cam-controls-top">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="toggle-audio-alert" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label"><i class="fa-solid fa-volume-high"></i> Audio Warning</span>
+                                    </label>
+                                    <button class="btn btn-danger" id="btn-cam-stop" style="display:none;">
+                                        <i class="fa-solid fa-stop"></i> Stop Stream
+                                    </button>
+                                    <button class="btn btn-success" id="btn-cam-start">
+                                        <i class="fa-solid fa-power-off"></i> Enable Camera
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body camera-body">
+                                <!-- Hidden HTML5 Video and Canvas for Frame Capture -->
+                                <video id="webcam-video" autoplay playsinline muted style="display:none;"></video>
+                                <canvas id="webcam-canvas" style="display:none;"></canvas>
+
+                                <div class="feed-viewport">
+                                    <div class="viewport-placeholder" id="cam-placeholder">
+                                        <div class="cam-pulse-icon">
+                                            <i class="fa-solid fa-video-slash"></i>
+                                        </div>
+                                        <h4>Camera Stream Inactive</h4>
+                                        <p>Click <strong>Enable Camera</strong> to start real-time detection</p>
+                                    </div>
+
+                                    <img id="cam-output-stream" class="stream-img hidden" alt="Live Stream Output">
+
+                                    <!-- Violation Banner overlay -->
+                                    <div class="violation-alert-banner hidden" id="violation-banner">
+                                        <i class="fa-solid fa-triangle-exclamation pulse-icon"></i>
+                                        <span>SAFETY VIOLATION DETECTED: PERSON WITHOUT MASK</span>
+                                    </div>
+
+                                    <!-- HUD Overlay -->
+                                    <div class="cam-hud-overlay hidden" id="cam-hud">
+                                        <div class="hud-item"><span class="hud-label">FPS:</span> <span id="cam-fps" class="hud-val">0</span></div>
+                                        <div class="hud-item"><span class="hud-label">LATENCY:</span> <span id="cam-latency" class="hud-val">0 ms</span></div>
+                                        <div class="hud-item"><span class="hud-label">ENGINE:</span> <span class="hud-val text-cyan">Caffe+MobileNet</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="camera-action-bar">
+                                    <button class="btn btn-glass" id="btn-snap-photo" disabled>
+                                        <i class="fa-solid fa-camera-retro"></i> Capture Snapshot
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. HISTORY TAB -->
+                <section id="tab-history" class="tab-page">
+                    <div class="card glass-card">
+                        <div class="card-header flex-between">
+                            <div>
+                                <h3><i class="fa-solid fa-clock-rotate-left"></i> Detection Logs & Audit</h3>
+                                <p>Historical record of analyzed photos and videos</p>
+                            </div>
+                            <button class="btn btn-outline-danger" id="btn-clear-history">
+                                <i class="fa-solid fa-trash-can"></i> Clear History
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Type</th>
+                                            <th>Source File</th>
+                                            <th>Total Faces</th>
+                                            <th>With Mask</th>
+                                            <th>Without Mask</th>
+                                            <th>Avg Conf</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-table-body">
+                                        <!-- Dynamic table rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. ABOUT TAB -->
+                <section id="tab-about" class="tab-page">
+                    <div class="card glass-card about-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-circle-info"></i> FaceMask AI Architecture & Technology</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="tech-stack-grid">
+                                <div class="tech-box">
+                                    <i class="fa-brands fa-python tech-icon"></i>
+                                    <h4>Flask & Python 3</h4>
+                                    <p>High performance web API server for fast computer vision frame processing and deep learning inference.</p>
+                                </div>
+                                <div class="tech-box">
+                                    <i class="fa-solid fa-eye tech-icon"></i>
+                                    <h4>OpenCV DNN Face Detector</h4>
+                                    <p>ResNet-10 SSD Caffe architecture trained on face detection tasks for robust bounding box detection.</p>
+                                </div>
+                                <div class="tech-box">
+                                    <i class="fa-solid fa-layer-group tech-icon"></i>
+                                    <h4>MobileNetV2 Mask Classifier</h4>
+                                    <p>Lightweight transfer-learning model optimized for high-accuracy binary classification (Mask / No Mask).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Main JavaScript Application -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
